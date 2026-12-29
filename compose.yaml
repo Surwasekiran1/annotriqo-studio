@@ -1,0 +1,13 @@
+# Local demonstration / evaluation only. See docs/deployment.md for HTTPS self-hosting.
+services:
+  visionlabel:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - visionlabel-data:/app/data
+    environment:
+      VISIONLABEL_DEBUG: "1"
+      VISIONLABEL_HOSTS: "127.0.0.1,localhost"
+volumes:
+  visionlabel-data:
