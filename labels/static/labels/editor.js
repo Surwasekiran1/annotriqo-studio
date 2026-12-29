@@ -5,6 +5,7 @@ const ctx=canvas?.getContext("2d"), pctx=pc?.getContext("2d"), image=$("source-i
 const csrf=document.querySelector("#csrf-form input").value;
 let items=data.annotations, revision=data.revision, dirty=false, selected=-1, saving=false;
 let undo=[], redo=[], draft=[], start=null, current=null, brush=null, painting=false;
+const maskCache=new WeakMap();
 let points=[], projected=[], pointDraft=new Set(), cloudCenter=[0,0,0], cloudScale=1;
 const colors=["#4ed5b2","#f6bd60","#84a9ff","#f284c4","#c2ed74","#ff8c82","#caa4ff"];
 const color=l=>colors[Math.max(0,data.classes.indexOf(l))%colors.length];
@@ -49,7 +50,6 @@ if(video){
  $("frame-next").onclick=()=>{video.pause();video.currentTime=Math.min(video.duration||1e9,video.currentTime+.1)};
 }
 if(audio){$("mark-start").onclick=()=>{$("start-time").value=audio.currentTime.toFixed(3)};$("mark-end").onclick=()=>{$("end-time").value=audio.currentTime.toFixed(3)};}
-const maskCache=new WeakMap();
 function decodedMask(g){
  if(maskCache.has(g))return maskCache.get(g);
  const c=document.createElement("canvas");c.width=g.width;c.height=g.height;
