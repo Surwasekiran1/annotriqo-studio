@@ -54,6 +54,13 @@ class FlowTests(TestCase):
         self.client.post(reverse("project",args=[p.pk]),{"action":"task","name":"new task"})
         self.client.post(reverse("project",args=[p.pk]),{"action":"member","username":"worker","role":"annotator"})
         self.assertTrue(p.tasks.filter(name="new task").exists());self.assertTrue(p.memberships.filter(user=self.worker).exists())
+    def test_remove_member_revokes_access_and_unassigns(self):
+        self.login(self.owner)
+        member=self.p.memberships.get(user=self.worker)
+        self.client.post(reverse("project",args=[self.p.pk]),{"action":"remove_member","membership":member.pk})
+        self.a.refresh_from_db();self.assertIsNone(self.a.assignee)
+        self.login(self.worker)
+        self.assertEqual(self.client.get(reverse("editor",args=[self.a.pk])).status_code,404)
     def test_worker_cannot_assign_or_export(self):
         self.login(self.worker)
         self.assertEqual(self.client.post(reverse("assign",args=[self.a.pk]),{"assignee":self.worker.pk}).status_code,403)

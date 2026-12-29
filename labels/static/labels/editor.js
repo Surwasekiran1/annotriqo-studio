@@ -27,7 +27,7 @@ function typeHint(){
  $("finish").disabled=!editable||["box","track"].includes(t);
  cancel();
 }
-tool.onchange=typeHint;typeHint();
+tool.onchange=typeHint;
 function mediaTime(){return video?Math.round(video.currentTime*1000)/1000:0;}
 function shape(type,geometry){const a={type,label:label.value,geometry};if(video&&["box","polygon","keypoints"].includes(type))a.time=mediaTime();return a;}
 function pos(e,el=canvas){const r=el.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))];}
@@ -185,5 +185,6 @@ if($("suggest"))$("suggest").onclick=async()=>{if(!editable)return;status("Reque
 document.querySelectorAll(".workflow").forEach(f=>f.addEventListener("submit",e=>{if(dirty||saving||draft.length||brush||pointDraft.size){e.preventDefault();status("Finish and save all edits before submitting");}}));
 window.addEventListener("beforeunload",e=>{if(dirty||draft.length||brush||pointDraft.size){e.preventDefault();e.returnValue="";}});
 window.addEventListener("keydown",e=>{if(["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key==="s"){e.preventDefault();$("save").click();}if(e.key==="Escape")cancel();if(e.key==="Enter")$("finish").click();});
+typeHint();
 if(!editable){for(const id of ["tool","finish","undo","redo","clear-draft","add-tag","suggest"])if($(id))$(id).disabled=true;status("Read-only job");}
 refresh();

@@ -64,6 +64,13 @@ def project(request,pk):
                 Membership.objects.update_or_create(project=p,user=user,defaults={"role":r})
                 event(request.user,p,"membership_changed",detail={"user":user.username,"role":r})
                 messages.success(request,"Membership updated")
+            elif action=="remove_member":
+                member=get_object_or_404(Membership,project=p,pk=request.POST.get("membership"))
+                with transaction.atomic():
+                    Asset.objects.filter(task__project=p,assignee=member.user,state__in=["open","in_progress","changes"]).update(assignee=None,revision=F("revision")+1,updated=timezone.now())
+                    event(request.user,p,"membership_removed",detail={"user":member.user.username})
+                    member.delete()
+                messages.success(request,"Membership removed; editable jobs unassigned")
             else: raise ValidationError("Unknown action")
         except ValidationError as e: err(request,e)
         return redirect("project",pk=p.pk)
@@ -75,7 +82,15 @@ def project(request,pk):
         for a in items:
             if a.get("label") in classes: classes[a["label"]]+=1
     total=sum(counts.values())
-    return render(request,"labels/project.html",{"p":p,"tasks":p.tasks.annotate(asset_count=Count("assets")),"manager":manager,"counts":counts,"total":total,"percent":round(100*counts["approved"]/total) if total else 0,"classes":classes,"events":p.events.select_related("actor","asset")[:20],"members":p.memberships.select_related("user")})
+    team_rows={}
+    for row in assets.values("assignee__username","state").annotate(total=Count("id")):
+        name=row["assignee__username"] or "Unassigned"
+        item=team_rows.setdefault(name,{"name":name,"total":0,"approved":0,"submitted":0,"active":0})
+        item["total"]+=row["total"]
+        if row["state"]=="approved": item["approved"]+=row["total"]
+        elif row["state"]=="submitted": item["submitted"]+=row["total"]
+        else: item["active"]+=row["total"]
+    return render(request,"labels/project.html",{"p":p,"tasks":p.tasks.annotate(asset_count=Count("assets")),"manager":manager,"counts":counts,"total":total,"percent":round(100*counts["approved"]/total) if total else 0,"classes":classes,"events":p.events.select_related("actor","asset")[:20],"members":p.memberships.select_related("user"),"team_rows":team_rows.values()})
 
 def store_file(t,file):
     name=Path(file.name.replace("\\","/")).name

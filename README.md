@@ -33,9 +33,9 @@ Optional local Docker evaluation: `docker compose up --build -d`, then `docker c
 | Video | Timestamped boxes/polygons/keypoints, manual box tracks with keyframe interpolation preview, tags, seeking |
 | Audio | Playback, labeled time intervals, tags |
 | Point cloud | ASCII XYZ/PLY (up to 100,000 vertices), rotation/zoom, click or marquee point-index labels |
-| Team | Authenticated accounts, project roles, independent review, revision conflict checks, comments |
+| Team | Authenticated accounts, project roles, membership revocation, independent review, revision conflict checks, comments |
 | QC | Geometry/class validation, duplicate/very small box flags, intentional negative confirmation, approve/request changes/reopen, revision history |
-| Analytics | Job status totals, approved percentage, annotation class counts, audit activity |
+| Analytics | Job status totals, approved percentage, per-assignee progress, annotation class counts, audit activity |
 | Exchange | Native JSON; COCO, YOLO boxes/segments, Pascal VOC (see exact coverage below) |
 | Storage | Local uploads, optional configured filesystem mount and S3-compatible object import |
 | AI | Disabled-by-default server adapter, editable suggestions; no model included |
