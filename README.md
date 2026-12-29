@@ -1,7 +1,9 @@
-# VisionLabel Studio
+# Annotriqo Studio
 A private, self-hosted computer vision and multimodal AI dataset annotation workspace.
 
-**Status: v0.1.0 — working MVP.** No paid service, external AI API or cloud account is needed for the core workflow. Runs on your own machine. It is not yet a production-scale replacement for CVAT or Label Studio.
+**Status: v0.1.0 — working MVP.**
+
+The project was renamed to Annotriqo Studio; the existing `VISIONLABEL_*` configuration variables, `visionlabel/1` exchange schema and database filename are retained for backward compatibility. No paid service, external AI API or cloud account is needed for the core workflow. Runs on your own machine. It is not yet a production-scale replacement for CVAT or Label Studio.
 
 ## Quick start (Windows 10/11)
 1. Download/clone the repository and extract it. Install 64-bit Python 3.12 with the Python launcher.

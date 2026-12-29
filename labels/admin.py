@@ -18,4 +18,4 @@ class AuditAdmin(admin.ModelAdmin):
     def has_change_permission(self, request, obj=None): return False
     def has_delete_permission(self, request, obj=None): return False
 admin.site.register([Task, Comment])
-admin.site.site_header = "VisionLabel administration"
+admin.site.site_header = "Annotriqo administration"

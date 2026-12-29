@@ -1,4 +1,4 @@
-name: Validate VisionLabel
+name: Validate Annotriqo
 on:
   push:
   pull_request:
@@ -30,5 +30,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt playwright
       - run: python -m playwright install --with-deps chromium
+      - name: Install FFmpeg for synthetic video fixture
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: ffmpeg -version
       - run: python scripts/browser_smoke.py
