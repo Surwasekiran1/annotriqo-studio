@@ -160,7 +160,10 @@ def assign(request,pk):
 def editor(request,pk):
     a=asset_for(request.user,pk); p=a.task.project
     members=get_user_model().objects.filter(Q(pk=p.owner_id)|Q(membership__project=p,membership__role__in=["manager","annotator"]),is_active=True).distinct()
-    return render(request,"labels/editor.html",{"a":a,"p":p,"editable":can_edit(request.user,a),"reviewable":can_review(request.user,a),"manager":role(request.user,p)=="manager","members":members,"comments":a.comments.select_related("author").order_by("created"),"ai_enabled":bool(settings.VISIONLABEL_AI_PLUGIN),"payload":{"id":a.pk,"kind":a.kind,"width":a.width,"height":a.height,"revision":a.revision,"annotations":a.annotations,"classes":p.classes,"editable":can_edit(request.user,a),"warnings":qc(a.annotations)}})
+    siblings=a.task.assets.order_by("id")
+    previous=siblings.filter(pk__lt=a.pk).order_by("-pk").values_list("pk",flat=True).first()
+    following=siblings.filter(pk__gt=a.pk).values_list("pk",flat=True).first()
+    return render(request,"labels/editor.html",{"previous":previous,"following":following,"position":siblings.filter(pk__lte=a.pk).count(),"total_jobs":siblings.count(),"a":a,"p":p,"editable":can_edit(request.user,a),"reviewable":can_review(request.user,a),"manager":role(request.user,p)=="manager","members":members,"comments":a.comments.select_related("author").order_by("created"),"ai_enabled":bool(settings.VISIONLABEL_AI_PLUGIN),"payload":{"id":a.pk,"kind":a.kind,"width":a.width,"height":a.height,"revision":a.revision,"annotations":a.annotations,"classes":p.classes,"editable":can_edit(request.user,a),"warnings":qc(a.annotations)}})
 
 def save_items(user,a,items,version):
     validate_annotations(items,a.kind,a.task.project.classes,a.point_count)

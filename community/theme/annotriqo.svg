@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 56" role="img" aria-label="Annotriqo Studio">
-  <rect width="48" height="48" x="4" y="4" rx="12" fill="#0c6157"/>
-  <path d="M17 37 28 15l12 22M21 29h14" fill="none" stroke="#e7fff7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="28" cy="15" r="3" fill="#ffc977"/><circle cx="17" cy="37" r="3" fill="#ffc977"/><circle cx="40" cy="37" r="3" fill="#ffc977"/>
-  <text x="64" y="31" font-family="system-ui,Segoe UI,sans-serif" font-size="28" font-weight="700" fill="#173c3a">annotriqo</text>
-  <text x="65" y="45" font-family="system-ui,Segoe UI,sans-serif" font-size="10" letter-spacing="2.5" font-weight="600" fill="#47716c">STUDIO</text>
-</svg>

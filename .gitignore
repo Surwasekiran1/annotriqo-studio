@@ -8,5 +8,5 @@ __pycache__/
 .DS_Store
 test-results/
 
-.annotriqo-community/
-community-test-results/
+.annotriqo-*/
+*-test-results/

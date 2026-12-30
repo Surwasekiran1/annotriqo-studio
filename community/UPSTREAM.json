@@ -1,6 +1,0 @@
-{
-  "repository": "https://github.com/cvat-ai/cvat.git",
-  "tag": "v2.87.0",
-  "commit": "10e1daac168dc7afe073000a743c4de7ce596e62",
-  "ui_amd64_manifest": "sha256:652f1d9a037107e0b2cb44de1ace08fa3cac11968cc1fc43fad73463ee190cae"
-}
