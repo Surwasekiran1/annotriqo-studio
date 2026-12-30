@@ -6,3 +6,6 @@ __pycache__
 staticfiles
 test-results
 .env
+
+.annotriqo-*
+*-test-results
