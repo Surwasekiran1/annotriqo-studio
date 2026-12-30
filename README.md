@@ -1,11 +1,15 @@
 # Annotriqo Studio
 A private, self-hosted computer vision and multimodal AI dataset annotation workspace.
 
-**Status: v0.1.0 — working MVP.**
+**Two local editions:** 
+- **CVAT Community edition (recommended for CVAT-style work):** genuine CVAT Community v2.87.0 backend and UI with Annotriqo branding, Lagoon/Glacier/Plum themes, native job workspaces, dataset formats and collaboration. [Installation and workflows](community/README.md). Windows: Docker Desktop + Git + Python 3.12, then `setup-community.bat`, `create-community-admin.bat`, open http://localhost:8080.
+- **Lightweight edition (original v0.1.0):** the existing Python/Django application at port 8000 remains available, with its original database unchanged. The instructions and limitations below apply to the lightweight edition only.
 
-The project was renamed to Annotriqo Studio; the existing `VISIONLABEL_*` configuration variables, `visionlabel/1` exchange schema and database filename are retained for backward compatibility. No paid service, external AI API or cloud account is needed for the core workflow. Runs on your own machine. It is not yet a production-scale replacement for CVAT or Label Studio.
+The Community edition is not a migration of your existing lightweight database or a copy of CVAT's hosted/enterprise offering. Read the [CVAT MIT notice](community/CVAT-LICENSE.txt) and verify your environment before use.
 
-## Quick start (Windows 10/11)
+For the lightweight edition, the project was renamed to Annotriqo Studio; the existing `VISIONLABEL_*` configuration variables, `visionlabel/1` exchange schema and database filename are retained for backward compatibility. No paid service, external AI API or cloud account is needed for the core workflow. Runs on your own machine. It is not yet a production-scale replacement for CVAT or Label Studio.
+
+## Lightweight quick start (Windows 10/11)
 1. Download/clone the repository and extract it. Install 64-bit Python 3.12 with the Python launcher.
 2. Double-click `setup.bat` (installs dependencies and creates the local database).
 3. Double-click `create-admin.bat` and choose your own username/password. There is **no hard-coded admin password**.
