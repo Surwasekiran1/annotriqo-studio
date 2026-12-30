@@ -1,0 +1,70 @@
+name: Validate CVAT Community edition
+on:
+  push:
+    paths:
+      - 'community/**'
+      - 'scripts/community*.py'
+      - '*community*.bat'
+      - '.github/workflows/community.yml'
+  pull_request:
+    paths:
+      - 'community/**'
+      - 'scripts/community*.py'
+      - '*community*.bat'
+      - '.github/workflows/community.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  community:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate pinned source and Compose
+        run: |
+          docker compose version
+          python scripts/community.py config
+          node --check community/theme/theme.js
+      - name: Install UI and API test dependencies
+        run: |
+          python -m pip install cvat-sdk==2.87.0 playwright Pillow
+          python -m playwright install --with-deps chromium
+      - name: Start the genuine upstream engine and themed UI
+        run: |
+          python scripts/community.py start
+          python scripts/community.py wait
+      - name: Test isolated project, image, annotation, COCO and browser
+        shell: bash
+        run: |
+          export ANNOTRIQO_TEST_USER=annotriqo_ci
+          export ANNOTRIQO_TEST_PASSWORD="$(python -c 'import secrets; print(secrets.token_urlsafe(27))')"
+          echo "::add-mask::$ANNOTRIQO_TEST_PASSWORD"
+          export ANNOTRIQO_TEST_DISPOSABLE=1
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0,"scripts")
+          from community import compose
+          compose("exec","-T","-e","DJANGO_SUPERUSER_USERNAME="+os.environ["ANNOTRIQO_TEST_USER"],
+                  "-e","DJANGO_SUPERUSER_PASSWORD="+os.environ["ANNOTRIQO_TEST_PASSWORD"],
+                  "-e","DJANGO_SUPERUSER_EMAIL=ci@example.invalid",
+                  "cvat_server","python3","/home/django/manage.py","createsuperuser","--noinput")
+          PY
+          python scripts/community_smoke.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: community-ui-verification
+          path: community-test-results/
+          if-no-files-found: ignore
+      - name: Status and logs on failure
+        if: failure()
+        run: |
+          python scripts/community.py status || true
+          python scripts/community.py logs || true
+      - name: Stop isolated test containers
+        if: always()
+        run: python scripts/community.py stop || true
