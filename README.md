@@ -3,6 +3,12 @@ A private, self-hosted computer vision and multimodal AI dataset annotation work
 
 **Independent native annotation engine:** Annotriqo runs the original Django API, database and browser Canvas workspace. No external annotation-platform runtime, container stack or hosted service is required. Choose Midnight, Daybreak or Orchid in the header (persisted per browser). Your existing local database and exchange schema remain compatible.
 
+## Native workbench preview
+
+![Annotriqo Studio Daybreak workbench with a synthetic car image, geometry labels, review controls and quality checks](docs/images/native-workbench.png)
+
+Actual browser-test screenshot from the independent engine, captured on a synthetic dataset in the [successful main-branch CI run](https://github.com/Surwasekiran1/annotriqo-studio/actions/runs/52731776424) on 30 December 2026. No client data is shown.
+
 ## Quick start (Windows 10/11)
 1. Download/clone the repository and extract it. Install 64-bit Python 3.12 with the Python launcher.
 2. Double-click `setup.bat` (installs dependencies and creates the local database).
@@ -66,7 +72,7 @@ python manage.py test
 node --check labels/static/labels/editor.js
 node --test scripts/engine.test.js
 ```
-The test suite covers account isolation/permissions, CSRF, job workflow & revisions, media range requests, uploads, supported format round trips, safe archives, validation, optional storage and AI suggestion contract. CI targets Windows and Linux. Browser smoke test described in [verification](docs/verification.md).
+The test suite covers account isolation/permissions, CSRF, job workflow & revisions, media range requests, uploads, supported format round trips, safe archives, validation, optional storage and AI suggestion contract. The independent engine passed 20 Django tests and 4 JavaScript engine tests on both Windows and Linux, plus a Chromium end-to-end browser smoke test covering all four media types. See the [verified main-branch CI run](https://github.com/Surwasekiran1/annotriqo-studio/actions/runs/52731776424) and [verification details and limitations](docs/verification.md).
 
 ## Optional integrations
 - Set `VISIONLABEL_IMPORT_ROOT` to a server-controlled read-only mount (local NAS, mounted cloud bucket, synchronized folder). A project manager can type a relative filename. It copies files into managed local storage.
